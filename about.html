@@ -1,96 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About | Deogyne Ngesa</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About me | Deogyne Ngesa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;800&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark:   #134e4a;
+    --accent: #b9a3f5;
+    --light:  #f1f4f7;
+    --card:   #ffffff;
+    --line:   #d8e0e6;
+    --sans:   "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif:  "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--light); color: var(--dark); font-family: var(--serif); line-height: 1.7; }
+
+  nav { background: var(--dark); display: flex; flex-wrap: wrap; gap: 8px 26px; padding: 18px 24px; }
+  nav a { font-family: var(--sans); font-weight: 600; color: var(--light); text-decoration: none; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+  nav a:hover { border-bottom-color: rgba(185,163,245,.7); }
+  nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+
+  .band { background: var(--dark); padding: 24px 24px 56px; }
+  .band-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+  .band h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.02; letter-spacing: -0.02em; color: var(--light); margin: 0 0 16px; }
+  .band p { font-size: clamp(1.1rem, 2.4vw, 1.4rem); color: var(--light); margin: 0; max-width: 34em; }
+  .band img { width: 100%; max-height: 340px; object-fit: cover; border-radius: 12px; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 24px 24px; }
+  .section { margin-bottom: 48px; }
+  .section > h2 { font-family: var(--sans); font-weight: 800; font-size: 1.6rem; margin: 0 0 16px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--accent); padding: 26px 32px; max-width: 780px; }
+  .card p { margin: 0 0 14px; font-size: 1.1rem; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; padding: 0; max-width: 780px; }
+  .chips li { font-family: var(--sans); font-weight: 600; border: 1.5px solid var(--accent); border-radius: 999px; padding: 5px 16px; background: var(--card); }
+
+  .roles-list { margin: 0; padding-left: 22px; font-size: 1.1rem; }
+  .roles-list li { margin-bottom: 6px; }
+  .roles-list li:last-child { margin-bottom: 0; }
+
+  .edit { max-width: 780px; margin: 0; font-size: 1.05rem; }
+
+  footer { background: var(--dark); color: var(--light); text-align: center; padding: 20px 24px; margin-top: 40px; font-family: var(--sans); font-size: .9rem; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  @media (max-width: 800px) { .band-inner { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .card { padding: 22px 20px; } }
+</style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
 <nav>
-  <a class="brand" href="index.html">Deogyne Ngesa</a>
   <a href="index.html">Home</a>
   <a href="about.html" aria-current="page">About</a>
   <a href="projects.html">Projects</a>
-  <a href="business.html">Business and communication</a>
-  <a href="responsible-ai.html">Responsible AI</a>
-  <a href="reflection.html">Reflection and goals</a>
+  <a href="leadership.html">Leadership and community</a>
+  <a href="reflection.html">Reflection</a>
+  <a href="networking.html">Networking and events</a>
 </nav>
 
 <header class="band">
-  <div class="hero">
-    <div class="hero-text">
-      <h1>Hi, I'm Deogyne</h1>
-      <p class="tagline">Machine Learning Analyst Student | Student Councillor, SANQC | Board Director, ASEC | Community Advocate</p>
+  <div class="band-inner">
+    <div>
+      <h1>About me</h1>
+      <p>Machine Learning Analyst Student | Student Councillor, SANQC | Board Director, ASEC | Community Advocate</p>
     </div>
-    <img src="images/DP.png" alt="Portrait of Deogyne Ngesa" onerror="this.style.display='none'">
+    <img src="DeogyneNgesa_headshot.jpg" alt="Portrait of Deogyne Ngesa" onerror="this.style.display='none'">
   </div>
 </header>
 
 <main>
-  <section class="tabs" aria-label="Strengths, problems I want to solve, and career interests">
-    <div class="tablist" role="tablist">
-      <button role="tab" id="tab-strengths" aria-controls="panel-strengths" aria-selected="true">Strengths</button>
-      <button role="tab" id="tab-problems" aria-controls="panel-problems" aria-selected="false">Problems I Want to Solve</button>
-      <button role="tab" id="tab-career" aria-controls="panel-career" aria-selected="false">Career Interests</button>
-    </div>
-    <div class="panel" role="tabpanel" id="panel-strengths" aria-labelledby="tab-strengths">
-      <p>I bring a combination of analytical thinking, curiosity, adaptability, communication and a willingness to learn. My experiences in healthcare, technology, teaching and student leadership have strengthened my ability to approach challenges from different perspectives, work collaboratively and take initiative. I am also able to break down complex tasks in a way anyone can understand.</p>
-    </div>
-    <div class="panel" role="tabpanel" id="panel-problems" aria-labelledby="tab-problems">
-      <p>I'm interested in using data and machine learning to solve practical problems that organizations and communities face. This includes identifying patterns and trends, understanding what drives outcomes, improving processes, supporting better decision-making and developing predictive solutions that help anticipate future challenges. I'm particularly interested in projects where data can turn complex problems into actionable insights.</p>
-    </div>
-    <div class="panel" role="tabpanel" id="panel-career" aria-labelledby="tab-career">
-      <p>I'm interested in opportunities as a Data Analyst or Machine Learning Analyst, where I can apply my analytical and technical skills to real-world challenges, continue developing my experience and contribute to meaningful projects. My long-term goal is to grow into a Data Scientist, combining data analysis, machine learning and AI to develop impactful solutions.</p>
+
+  <section class="section" aria-labelledby="bio-h">
+    <h2 id="bio-h">My story</h2>
+    <div class="card">
+      <p>I'm Deogyne, a Machine Learning Analyst student at NorQuest College in Edmonton, Alberta. I'm passionate about data, technology and using AI to solve real-world problems, and I'm working towards becoming a data scientist.</p>
+      <p>My path into data began in healthcare. I completed the Health Care Aide Certificate at NorQuest College and received the Shine Award, which recognizes students who inspire others through their effort, attitude and commitment to education. Since then I have moved into technology, studying machine learning and working with real data on projects for Environment and Climate Change Canada and an automotive dealership group.</p>
+      <p>Outside the classroom, I serve as an elected student leader at the Students' Association of NorQuest College and as a Board Director at the Alberta Students' Executive Council. I also volunteer as a STEM instructor with Black Boys Code and the African &amp; African Descent Friendships Club of St. Albert, teaching coding, robotics and AI to young learners.</p>
+      <p>EDIT: Two or three sentences in your own voice about what drives you, such as why you moved from healthcare into data and what kind of problems you want to work on.</p>
     </div>
   </section>
 
-  <section class="story">
-    <p>I am driven by curiosity, continuous learning and the opportunity to use data, AI and technology to make a meaningful impact. My goal is to become a data scientist and use data and AI to solve real-world problems. I believe in challenging myself and achieving what I set my mind to.</p>
-
-    <p>I am a second-year Machine Learning Analyst Diploma student at NorQuest College, building a foundation in data analytics, machine learning and AI. Through academic projects, I have developed skills in Python, SQL, data analysis, machine learning and data visualization. I enjoy exploring data, identifying patterns and turning information into insights. My projects include analyzing over 243,000 Go Auto service appointments and working with environmental data for Environment and Climate Change Canada (ECCC). I am working towards the IBM Data Analyst Professional Certificate.</p>
-
-    <p>Beyond technology, I have made a conscious effort to step outside my comfort zone and grow through leadership and governance. I serve as a Student Councillor with the Students' Association of NorQuest College (SANQC), where I hold signing authority and sit on the Academic Council. I am also a Board Member of the Alberta Students' Executive Council (ASEC), contributing to the representation and advocacy of 133,000 post-secondary students across Alberta. These roles challenge me to learn, take responsibility, consider different perspectives and grow.</p>
-
-    <p>I am passionate about technology education and community involvement. As a STEM Instructor with Black Boys Code, I support children aged 8 - 17 in coding, robotics and STEM. I also volunteered with the Africans &amp; African Descendants Friendship Club of St. Albert (AADFC), planning and delivering introductory AI and Python lessons for children aged 6 - 12. It is rewarding to watch their curiosity grow, see their persistence and share their excitement when they grasp new concepts.</p>
-
-    <p>My experience as a Health Care Aide has shaped me into an empathetic and adaptable professional. Working in rural Alberta hospitals, including Hanna, Smoky Lake and Drayton Valley, often in understaffed environments, taught me to adapt quickly, remain calm under pressure and work collaboratively. It strengthened my communication and problem-solving skills and taught me to understand individual needs and act with compassion.</p>
-
-    <p>I look forward to learning, collaborating and contributing to meaningful work at the intersection of data, technology and society.</p>
+  <section class="section" aria-labelledby="strengths-h">
+    <h2 id="strengths-h">Strengths</h2>
+    <div class="card">
+      <p>I bring a combination of analytical thinking, curiosity, adaptability, communication and a willingness to learn. My experiences in healthcare, technology, teaching and student leadership have strengthened my ability to approach challenges from different perspectives, work collaboratively and take initiative.</p>
+    </div>
   </section>
 
-  <section class="next">
-    <p><a href="projects.html">See my project case studies</a></p>
+  <section class="section" aria-labelledby="fields-h">
+    <h2 id="fields-h">Fields of interest</h2>
+    <ul class="chips">
+      <li>Machine learning</li>
+      <li>Time-series forecasting</li>
+      <li>Healthcare</li>
+      <li>Finance</li>
+      <li>Governance and policy</li>
+      <li>Data visualization</li>
+      <li>Responsible AI</li>
+      <li>Explainable machine learning</li>
+      <li>STEM education</li>
+    </ul>
   </section>
+
+  <section class="section" aria-labelledby="roles-h">
+    <h2 id="roles-h">Roles I'm interested in</h2>
+    <div class="card">
+      <ul class="roles-list">
+        <li>Machine Learning Analyst</li>
+        <li>Data Analyst</li>
+      </ul>
+    </div>
+  </section>
+
 </main>
 
-<footer>&copy; 2026 Deogyne Ngesa</footer>
-
-<script>
-(function () {
-  var tabs = document.querySelectorAll('.tablist [role="tab"]');
-  var panels = document.querySelectorAll('.tabs [role="tabpanel"]');
-  function show(i) {
-    tabs.forEach(function (t, j) {
-      var on = i === j;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      panels[j].hidden = !on;
-    });
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { show(i); });
-    t.addEventListener('keydown', function (e) {
-      var n = null;
-      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
-      if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
-      if (n !== null) { show(n); tabs[n].focus(); e.preventDefault(); }
-    });
-  });
-  show(0);
-})();
-</script>
+<footer>
+  <p>&copy; 2026 Deogyne Ngesa</p>
+  <p class="ai-note">Generative AI was used to assist with organizing the content and building the layout. The content is mine.</p>
+</footer>
 
 </body>
 </html>
