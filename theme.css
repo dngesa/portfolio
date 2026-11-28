@@ -1,8 +1,8 @@
 /* theme.css - purple and silver "AI tech" look, inspired by the Canva template.
    Linked LAST in every page's <head>, so it overrides the page styles. */
 :root{
-  --dark:#2b1a55; --green:#2b1a55;
-  --accent:#f472c6; --gold:#f472c6;
+  --dark:#2b1a55; --green:#2b1a55;        /* deep violet text + bands */
+  --accent:#f472c6; --gold:#f472c6;       /* template pink */
   --light:#e9e4f7; --mist:#e9e4f7; --line:#cfc6ea;
   --glow:#ffd6f3; --pink:#e86fc0; --pink2:#c58be8; --silver:#dfe4ee;
 }
@@ -16,6 +16,7 @@ body{
     linear-gradient(160deg,#d6dbea 0%,#cdbff2 45%,#e6d4f2 100%) fixed !important;
   background-attachment:fixed;
 }
+/* nav = frosted pill bar */
 nav,.site-header{background:transparent !important}
 nav{margin:14px auto 0;max-width:1100px;padding:10px 22px !important;gap:6px 22px;
   background:#ffffff55 !important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -23,14 +24,17 @@ nav{margin:14px auto 0;max-width:1100px;padding:10px 22px !important;gap:6px 22p
 nav a{color:#2b1a55 !important;border-bottom:0 !important;padding:6px 14px !important;border-radius:999px}
 nav a:hover{background:#ffffff80}
 nav a[aria-current="page"]{background:linear-gradient(90deg,var(--pink),var(--pink2));color:#fff !important}
+/* hero / header bands = glowing headline on gradient */
 .band,.hero,header.band{background:transparent !important}
 .band h1,.hero h1,h1{color:#fff !important;font-weight:800;
   text-shadow:0 0 18px #ff9be0cc,0 0 40px #c58be8aa}
 .band p,.hero p{color:#2b1a55 !important}
 .eyebrow{display:inline-block;background:linear-gradient(90deg,var(--pink),var(--pink2));
   color:#fff !important;border-radius:999px;padding:4px 14px;font-weight:700;letter-spacing:.02em}
+/* section headings glow */
 h2{color:#fff !important;text-shadow:0 0 14px #ff9be0bb,0 0 30px #c58be877}
-.card,.fact,.role,.acc-item,.photo-slot,.project,.skill-card{
+/* pink frosted panels */
+.card,.fact,.role,.acc-item,.photo-slot,.project,.skill-card,.flow-step{
   background:linear-gradient(135deg,#f6b6e4cc,#d9a7f0cc) !important;
   border:1px solid #ffffff88 !important;border-left:1px solid #ffffff88 !important;
   border-radius:22px !important;color:#2b1a55 !important;
@@ -38,15 +42,19 @@ h2{color:#fff !important;text-shadow:0 0 14px #ff9be0bb,0 0 30px #c58be877}
 .card h3,.fact b{color:#2b1a55 !important}
 .fact.big{background:linear-gradient(135deg,#e86fc0,#b58cf0) !important;color:#fff !important}
 .fact.big b,.fact.big *{color:#fff !important}
+/* pill chips + buttons */
 .chips li,.chip{background:#2b1a55 !important;color:#fff !important;border:0 !important;border-radius:999px !important}
 .btn{border-radius:999px !important;font-weight:700}
 .btn-primary{background:linear-gradient(90deg,var(--pink),var(--pink2)) !important;color:#fff !important;border:0 !important;
   box-shadow:0 0 24px #f472c699}
 .btn-outline{background:#ffffff66 !important;color:#2b1a55 !important;border:1px solid #fff !important}
 a{color:#4b2a9a}
+/* tabs / accordions */
 .tab{border-radius:999px !important}
 .tab[aria-selected="true"]{background:linear-gradient(90deg,var(--pink),var(--pink2)) !important;color:#fff !important}
+/* photo */
 .hero img,.band img,img.headshot{border-radius:28px;border:3px solid #ffffffaa;box-shadow:0 0 40px #c58be8aa}
+/* little chrome shapes (pure CSS) */
 body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none}
 body::before{top:90px;right:-40px;width:150px;height:170px;opacity:.55;
   background:linear-gradient(135deg,#fff,#9aa3b8 55%,#f3f5fa);
@@ -63,3 +71,12 @@ footer{background:transparent !important;color:#2b1a55 !important}
 .project h3,.skill-card h3{color:#2b1a55 !important}
 .project,.skill-card,.card,.role{border-left:1px solid #ffffff88 !important}
 .project .edit,.card .edit{color:#4b2a9a}
+
+.flow-wrap h2{color:#fff !important}
+.flow-step{border-top:1px solid #ffffff88 !important}
+.flow-step h3{color:#2b1a55 !important}
+
+.meta,.card .meta,.award .meta{color:#4b2a9a !important;opacity:1 !important}
+
+footer p{margin:0}
+footer .ai-note{margin-top:6px;font-size:.85rem;opacity:.9;max-width:640px;margin-left:auto;margin-right:auto}
