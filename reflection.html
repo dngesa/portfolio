@@ -37,7 +37,7 @@
   .flow-wrap { margin-bottom: 36px; }
   .flow-wrap h2 { font-family: var(--sans); font-weight: 800; font-size: 1.6rem; margin: 0 0 6px; }
   .flow-wrap > p { margin: 0 0 18px; }
-  ol.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; grid-template-columns: repeat(4, 1fr); counter-reset: step; }
+  ol.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; grid-template-columns: 1fr 2fr 1fr 1fr; counter-reset: step; }
   .climb svg { display: block; width: 100%; max-width: 760px; height: auto; }
   .band { padding-bottom: 0; }
   main { padding-top: 0; }
@@ -82,38 +82,41 @@
   <section class="flow-wrap climb" aria-label="Climbing toward my goal">
     <svg viewBox="20 12 860 336" role="img" aria-labelledby="climb-t climb-d" xmlns="http://www.w3.org/2000/svg" font-family="Hanken Grotesk, system-ui, sans-serif">
       <title id="climb-t">A person climbing a staircase toward becoming a data scientist</title>
-      <desc id="climb-d">Six steps going up: started school fall 2024, machine learning studies, IBM Data Analyst certificate, co-op with the City of Edmonton, a Computer Science degree with an AI specialization and a Data Science major, and the goal of becoming a data scientist working in AI. The figure stands on the third step.</desc>
-    <rect x="30" y="290" width="140" height="50" rx="6" fill="var(--accent)" opacity="0.50" stroke="var(--dark)" stroke-width="2"/>
-    <text x="100" y="314" text-anchor="middle" font-size="17" font-weight="800" fill="var(--dark)">Started</text>
-    <text x="100" y="334" text-anchor="middle" font-size="15" fill="var(--dark)">Fall 2024</text>
-    <rect x="170" y="245" width="140" height="95" rx="6" fill="var(--accent)" opacity="0.60" stroke="var(--dark)" stroke-width="2"/>
-    <text x="240" y="269" text-anchor="middle" font-size="17" font-weight="800" fill="var(--dark)">Machine</text>
-    <text x="240" y="289" text-anchor="middle" font-size="15" fill="var(--dark)">learning</text>
-    <rect x="310" y="200" width="140" height="140" rx="6" fill="var(--accent)" opacity="0.70" stroke="var(--dark)" stroke-width="2"/>
-    <text x="380" y="224" text-anchor="middle" font-size="17" font-weight="800" fill="var(--dark)">IBM Data</text>
-    <text x="380" y="244" text-anchor="middle" font-size="15" fill="var(--dark)">Analyst cert</text>
-    <rect x="450" y="155" width="140" height="185" rx="6" fill="var(--accent)" opacity="0.80" stroke="var(--dark)" stroke-width="2"/>
-    <text x="520" y="179" text-anchor="middle" font-size="17" font-weight="800" fill="var(--dark)">Co-op</text>
-    <text x="520" y="199" text-anchor="middle" font-size="15" fill="var(--dark)">Edmonton</text>
-    <rect x="590" y="110" width="140" height="230" rx="6" fill="var(--accent)" opacity="0.90" stroke="var(--dark)" stroke-width="2"/>
-    <text x="660" y="134" text-anchor="middle" font-size="17" font-weight="800" fill="var(--dark)">CS degree</text>
-    <text x="660" y="154" text-anchor="middle" font-size="15" fill="var(--dark)">AI specialty</text>
-    <text x="660" y="172" text-anchor="middle" font-size="15" fill="var(--dark)">Data Sci major</text>
-    <rect x="730" y="65" width="140" height="275" rx="6" fill="var(--dark)"/>
-    <text x="800" y="91" text-anchor="middle" font-size="17" font-weight="800" fill="var(--light)">Goal</text>
-    <text x="800" y="111" text-anchor="middle" font-size="15" fill="var(--light)">Data Scientist</text>
-    <text x="800" y="129" text-anchor="middle" font-size="15" fill="var(--light)">&amp; AI</text>
-    <g stroke="var(--dark)" stroke-width="5" stroke-linecap="round" fill="none">
+      <desc id="climb-d">Five steps going up: started school fall 2024, machine learning studies and the IBM Data Analyst certificate, co-op with the City of Edmonton Infrastructure Services Process Improvement team, a Computer Science degree with an AI specialization and a Data Science major, and the goal of becoming a data scientist working in AI. The figure stands on the second step.</desc>
+    <rect x="30" y="290" width="168" height="50" rx="6" fill="var(--accent)" opacity="0.5" stroke="var(--dark)" stroke-width="2"/>
+    <text x="114" y="314" text-anchor="middle" font-size="17" font-weight="800" fill="var(--dark)">Started</text>
+    <text x="114" y="334" text-anchor="middle" font-size="15" font-weight="400" fill="var(--dark)">Fall 2024</text>
+    <rect x="198" y="235" width="168" height="105" rx="6" fill="var(--accent)" opacity="0.6" stroke="var(--dark)" stroke-width="2"/>
+    <text x="282" y="259" text-anchor="middle" font-size="17" font-weight="800" fill="var(--dark)">Machine learning</text>
+    <text x="282" y="279" text-anchor="middle" font-size="15" font-weight="400" fill="var(--dark)">&amp; IBM Data</text>
+    <text x="282" y="299" text-anchor="middle" font-size="15" font-weight="400" fill="var(--dark)">Analyst cert</text>
+    <rect x="366" y="180" width="168" height="160" rx="6" fill="var(--accent)" opacity="0.7" stroke="var(--dark)" stroke-width="2"/>
+    <text x="450" y="204" text-anchor="middle" font-size="17" font-weight="800" fill="var(--dark)">Co-op</text>
+    <text x="450" y="224" text-anchor="middle" font-size="14" fill="var(--dark)">City of Edmonton</text>
+    <text x="450" y="244" text-anchor="middle" font-size="14" fill="var(--dark)">Infrastructure Services</text>
+    <text x="450" y="264" text-anchor="middle" font-size="14" fill="var(--dark)">Process Improvement</text>
+    <text x="450" y="284" text-anchor="middle" font-size="14" fill="var(--dark)">team</text>
+    <rect x="534" y="125" width="168" height="215" rx="6" fill="var(--accent)" opacity="0.8" stroke="var(--dark)" stroke-width="2"/>
+    <text x="618" y="149" text-anchor="middle" font-size="17" font-weight="800" fill="var(--dark)">CS degree</text>
+    <text x="618" y="169" text-anchor="middle" font-size="15" font-weight="400" fill="var(--dark)">AI specialty</text>
+    <text x="618" y="189" text-anchor="middle" font-size="15" font-weight="400" fill="var(--dark)">Data Sci major</text>
+    <rect x="702" y="65" width="168" height="275" rx="6" fill="var(--dark)"/>
+    <text x="786" y="89" text-anchor="middle" font-size="17" font-weight="800" fill="var(--light)">Goal</text>
+    <text x="786" y="109" text-anchor="middle" font-size="15" font-weight="400" fill="var(--light)">Data Scientist</text>
+    <text x="786" y="129" text-anchor="middle" font-size="15" font-weight="400" fill="var(--light)">&amp; AI</text>
+    <g transform="translate(-45,25)" stroke="var(--dark)" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M367 158 C363 140 372 134 380 134 C388 134 397 140 393 158 L399 176 C391 172 389 164 389 158 L371 158 C371 164 369 172 361 176 Z" fill="var(--dark)" stroke-width="2"/>
       <circle cx="380" cy="156" r="11" fill="var(--dark)"/>
+      <path d="M380 184 L366 202 L394 202 Z" fill="var(--dark)" stroke-width="2"/>
       <line x1="380" y1="168" x2="380" y2="186"/>
-      <line x1="380" y1="186" x2="370" y2="200"/>
-      <line x1="380" y1="186" x2="392" y2="200"/>
+      <line x1="376" y1="202" x2="372" y2="210"/>
+      <line x1="384" y1="202" x2="388" y2="210"/>
       <line x1="380" y1="174" x2="366" y2="182"/>
       <line x1="380" y1="174" x2="398" y2="154"/>
     </g>
-    <text x="380" y="138" text-anchor="middle" font-size="16" font-weight="800" fill="var(--dark)">I am here</text>
-    <line x1="800" y1="65" x2="800" y2="19" stroke="var(--dark)" stroke-width="4" stroke-linecap="round"/>
-    <polygon points="800,19 832,29 800,39" fill="var(--accent)" stroke="var(--dark)" stroke-width="2"/>
+    <text x="335" y="149" text-anchor="middle" font-size="16" font-weight="800" fill="var(--dark)">I am here</text>
+    <line x1="786" y1="65" x2="786" y2="19" stroke="var(--dark)" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="786,19 818,29 786,39" fill="var(--accent)" stroke="var(--dark)" stroke-width="2"/>
     </svg>
   </section>
 
@@ -123,16 +126,19 @@
     <ol class="flow">
       <li class="flow-step">
         <h3>Where I started</h3>
-        <p>I started school at NorQuest College in fall 2024.</p>
+        <ul>
+          <li>I started my Machine Learning Analyst Diploma at NorQuest College in Fall 2024.</li>
+        </ul>
       </li>
       <li class="flow-step">
         <h3>Lessons I learned</h3>
         <ul>
-          <li>Teamwork</li>
-          <li>Understanding how different people communicate and work is a key part of being a good team player</li>
-          <li>Communication</li>
-          <li>Asking for help</li>
-          <li>Organization</li>
+          <li><strong>Teamwork:</strong> learning to collaborate with people who have different strengths, ideas and approaches to solving problems.</li>
+          <li><strong>Communication:</strong> expressing my ideas clearly, listening to others and keeping team members informed.</li>
+          <li><strong>Understanding different working styles:</strong> recognizing that people approach tasks and challenges differently and learning to adapt.</li>
+          <li><strong>Asking for help:</strong> understanding that asking questions and seeking guidance is part of learning and improving.</li>
+          <li><strong>Organization:</strong> managing multiple assignments, deadlines and responsibilities while staying on track.</li>
+          <li><strong>Taking initiative:</strong> learning to be proactive, contribute ideas and take responsibility for my work.</li>
         </ul>
       </li>
       <li class="flow-step">
@@ -145,7 +151,7 @@
       <li class="flow-step">
         <h3>What's next</h3>
         <ul>
-          <li>Co-op placement with the City of Edmonton, Infrastructure Services, Process Improvement teams</li>
+          <li>Co-op placement with the City of Edmonton, Infrastructure Services, Process Improvement team</li>
           <li>Proactive projects to sharpen my skills</li>
           <li>After the co-op, a Computer Science degree with an AI specialization and a Data Science major</li>
           <li>Review my school work, build ML models and deploy them</li>
