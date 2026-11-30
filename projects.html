@@ -1,1 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Deogyne Ngesa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;800&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark:   #134e4a;
+    --accent: #b9a3f5;
+    --light:  #f1f4f7;
+    --card:   #ffffff;
+    --line:   #d8e0e6;
+    --sans:   "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif:  "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--light); color: var(--dark); font-family: var(--serif); line-height: 1.7; }
 
+  nav { background: var(--dark); display: flex; flex-wrap: wrap; gap: 8px 26px; padding: 18px 24px; }
+  nav a { font-family: var(--sans); font-weight: 600; color: var(--light); text-decoration: none; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+  nav a:hover { border-bottom-color: rgba(185,163,245,.7); }
+  nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+
+  .band { background: var(--dark); padding: 24px 24px 56px; }
+  .band-inner { max-width: 1100px; margin: 0 auto; }
+  .band h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.02; letter-spacing: -0.02em; color: var(--light); margin: 0 0 16px; }
+  .band p { font-size: clamp(1.1rem, 2.4vw, 1.4rem); color: var(--light); margin: 0; max-width: 34em; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 36px 24px 24px; }
+
+  .project { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--accent); padding: 32px 36px; margin-bottom: 36px; }
+  .project h2 { font-family: var(--sans); font-weight: 800; font-size: 1.7rem; line-height: 1.2; margin: 0 0 4px; }
+  .meta { font-family: var(--sans); font-weight: 500; font-size: .95rem; margin: 0 0 24px; opacity: .75; }
+
+  .cols { display: grid; gap: 28px 40px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .project h3 { font-family: var(--sans); font-weight: 800; font-size: 1.05rem; margin: 0 0 6px; }
+  .project p { margin: 0 0 10px; max-width: 40em; }
+  .project ul { margin: 0; padding-left: 22px; max-width: 40em; }
+  .project li { margin-bottom: 8px; }
+
+  .visual { display: grid; place-items: center; min-height: 220px; margin: 28px 0 0; background: var(--light); border: 2px dashed #9bb0b3; font-family: var(--sans); font-size: .95rem; text-align: center; padding: 16px; }
+  .project img { display: block; width: 100%; height: auto; margin-top: 28px; }
+
+  .summary { font-size: 1.1rem; max-width: 46em; margin: 0 0 20px; }
+  .kpis { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 0 0 26px; }
+  .kpis.small { grid-template-columns: repeat(2, minmax(150px, 210px)); }
+  .kpis.small .kpi b { font-size: 1.2rem; }
+  .kpis.small { margin-top: 12px; }
+  .charts { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 26px; }
+  .charts figure { margin: 0; }
+  .charts img { margin-top: 0 !important; border-radius: 12px; background: #fff; }
+  .charts figcaption { font-family: var(--sans); font-size: .9rem; margin-top: 8px; }
+  .disclaimer { font-family: var(--sans); font-size: .85rem; font-style: italic; margin: 8px 0 0; }
+  .did { margin: 0 0 8px; padding-left: 22px; max-width: 46em; }
+  .kpi { background: #2b1a55; color: #fff; border-radius: 16px; padding: 14px 18px; }
+  .kpi b { display: block; font-family: var(--sans); font-weight: 800; font-size: 1.8rem; line-height: 1.1; }
+  .kpi span { font-family: var(--sans); font-size: .85rem; }
+  .project .chips { margin: 22px 0 0; }
+  .project .rai p { margin: 0; }
+  .rai { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+
+  .skills-h { font-family: var(--sans); font-weight: 800; font-size: 1.6rem; margin: 48px 0 6px; }
+  .skills-intro { max-width: 40em; margin: 0 0 20px; }
+  .skills { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 36px; }
+  .skill-card { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--accent); padding: 24px 28px; }
+  .skill-card h3 { font-family: var(--sans); font-weight: 800; font-size: 1.15rem; margin: 0 0 12px; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; }
+  .chips li { font-family: var(--sans); font-weight: 600; font-size: .9rem; border: 1.5px solid var(--accent); border-radius: 999px; padding: 3px 12px; }
+  .skill-card p { margin: 0 0 8px; }
+
+  .note { max-width: 760px; font-size: .95rem; }
+
+  footer { background: var(--dark); color: var(--light); text-align: center; padding: 20px 24px; margin-top: 40px; font-family: var(--sans); font-size: .9rem; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  @media (max-width: 600px) { .project { padding: 24px 20px; } }
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html" aria-current="page">Projects</a>
+  <a href="leadership.html">Leadership and community</a>
+  <a href="reflection.html">Reflection</a>
+  <a href="networking.html">Networking and events</a>
+</nav>
+
+<header class="band">
+  <div class="band-inner">
+    <h1>Projects</h1>
+    <p>Case studies from my Machine Learning Analyst program, built with real data and real stakeholders.</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- PROJECT 1: DEALERSHIP ANALYSIS -->
+  <article class="project" id="dealership" aria-labelledby="dealership-h">
+    <h2 id="dealership-h">Dealership Service Appointment Analysis</h2>
+    <p class="meta">CMPT 3830: Machine Learning Work Integrated Learning I &middot; Team of 3 &middot; Client: GoAuto</p>
+
+    <div class="kpis small">
+      <div class="kpi"><b>~243,000</b><span>records</span></div>
+      <div class="kpi"><b>5 years</b><span>of data (2020&ndash;2024)</span></div>
+    </div>
+
+    <p class="summary"><strong>Problem statement:</strong> predict service appointment intervals for luxury and non-luxury vehicles.</p>
+
+    <h3>What I did</h3>
+    <ul class="did">
+      <li>Exploratory data analysis
+        <ul>
+          <li>Found and investigated outliers.</li>
+          <li>Standardized car makes.</li>
+          <li>Converted columns to the correct data types.</li>
+          <li>Filled null values.</li>
+          <li>Split the dataset into luxury and non-luxury vehicles.</li>
+        </ul>
+      </li>
+      <li>Feature engineering: created days between services, vehicle age and mileage per day.</li>
+      <li>Visualizations: graphs to understand service patterns.</li>
+      <li>Compared luxury and non-luxury service patterns across dealerships.</li>
+      <li>Trained and evaluated regression models in scikit-learn.</li>
+      <li>Shared results in Power BI dashboards and a Streamlit app.</li>
+    </ul>
+
+    <div class="cols">
+      <div>
+        <h3>Business value</h3>
+        <p>Shows which dealerships matter most for luxury service, and when demand peaks.</p>
+        <ul>
+          <li><strong>Reminders:</strong> contact customers before their predicted return date.</li>
+          <li><strong>Brand insight:</strong> compare return intervals for luxury and non-luxury.</li>
+          <li><strong>Dealer analysis:</strong> find the key luxury hubs.</li>
+          <li><strong>Staff planning:</strong> anticipate demand, especially at luxury dealerships.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outcome</h3>
+        <ul>
+          <li>Two gradient boosting models, one per vehicle group, trained on features like vehicle age, mileage, dealership and payment type, and tested on a held-out 20% of the data:
+            <div class="kpis small">
+              <div class="kpi"><b>Luxury: R&sup2; 0.73</b><span>off by about 49 days on average (RMSE 80 days)</span></div>
+              <div class="kpi"><b>Non-luxury: R&sup2; 0.78</b><span>off by about 39 days on average (RMSE 65 days)</span></div>
+            </div>
+          </li>
+          <li>Predicts the months until the next service.</li>
+          <li>Insights on how brand type affects return behavior.</li>
+          <li>A report on the key luxury service hubs.</li>
+          <li>Helps time marketing, scheduling, inventory and staffing.</li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Gradient boosting</li><li>Power BI</li><li>Streamlit</li></ul>
+
+    <div class="charts">
+      <figure>
+        <img src="images/dealership-appointments-by-dealer.png" alt="Bar chart of service appointments at seven anonymized dealerships, split by luxury and non-luxury; Dealership C and Dealership F have most of the luxury appointments">
+        <figcaption>Appointments per dealership: luxury service is concentrated at two hubs.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/dealership-luxury-monthly-2020.png" alt="Line chart of monthly luxury service appointments in 2020 at Dealership C and Dealership F, peaking in October">
+        <figcaption>Monthly luxury appointments at the two hubs (2020).</figcaption>
+      </figure>
+    </div>
+    <p class="disclaimer">These are not the actual dealership names. Names have been replaced with generic labels.</p>
+
+  </article>
+
+  <!-- PROJECT 2: NPRI -->
+  <article class="project" id="npri" aria-labelledby="npri-h">
+    <h2 id="npri-h">NPRI Environmental Data Forecasting</h2>
+    <p class="meta">CMPT 2400 &middot; January&ndash;April 2026 &middot; Team of 4 &middot; Client: Environment and Climate Change Canada</p>
+
+    <div class="kpis small">
+      <div class="kpi"><b>22 years</b><span>of data (2000&ndash;2022)</span></div>
+      <div class="kpi"><b>0.73 &rarr; ~0.06</b><span>release proportion, 2001 to 2020&ndash;2022</span></div>
+    </div>
+
+    <p class="summary"><strong>Problem statement:</strong> What is the predicted proportion of releases to disposals in 5 years?</p>
+
+    <h3>What I did</h3>
+    <ul class="did">
+      <li>Exploratory data analysis
+        <ul>
+          <li>Checked data shape, types and summary statistics to spot anomalies.</li>
+          <li>Decoded NPRI null codes (NA, NE, NO, NI, ND) and filled them appropriately.</li>
+          <li>Detected outliers, such as the 2014 Mount Polley dam failure.</li>
+          <li>Dropped irrelevant columns and stripped extra whitespace.</li>
+          <li>Standardized units (tonnes, kilograms, grams and g TEQ).</li>
+          <li>Removed recycling transfers and merged the releases and disposals datasets.</li>
+        </ul>
+      </li>
+      <li>Feature engineering: calculated the yearly release proportion and the previous year's proportion.</li>
+      <li>Visualizations: releases and disposals by province, medium, category and year.</li>
+      <li>Compared linear regression, ARIMA and polynomial regression, and chose polynomial regression to forecast 2023&ndash;2027.</li>
+      <li>Presented the findings to Environment and Climate Change Canada stakeholders.</li>
+    </ul>
+
+    <div class="cols">
+      <div>
+        <h3>Business value</h3>
+        <p>Shows where pollutant releases and disposals are heading, to guide reporting and planning.</p>
+        <ul>
+          <li><strong>Alberta:</strong> leads releases, so it is the priority for emissions-reduction partnerships.</li>
+          <li><strong>Disposal infrastructure:</strong> disposals are growing much faster than releases since 2018.</li>
+          <li><strong>ESG signal:</strong> the release proportion fell from 73% to about 6% over 20 years.</li>
+          <li><strong>Risk planning:</strong> single events like Mount Polley can dominate a year's numbers.</li>
+          <li><strong>Emerging regions:</strong> Nunavut and New Brunswick show surging disposal volumes.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outcome</h3>
+        <ul>
+          <li>Polynomial regression forecast showing a gradual decline in the release proportion for 2023&ndash;2027.</li>
+          <li>Polynomial regression captured the non-linear trend better than a linear model.</li>
+          <li>A clean, ML-ready NPRI dataset for 2000&ndash;2022.</li>
+          <li>Recommendation: revisit the model annually as new NPRI data is released.</li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Polynomial regression</li><li>ARIMA</li><li>Matplotlib</li></ul>
+
+    <div class="charts">
+      <figure>
+        <img src="images/npri-forecast.png" alt="Line chart of actual and predicted release proportion from 2001 to 2022, falling from about 0.73 to about 0.05, with a dashed five-year forecast from 2023 to 2027 continuing downward">
+        <figcaption>Actual vs predicted release proportion, with the five-year forecast.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/npri-model-comparison.png" alt="Line chart comparing actual release proportion with linear and polynomial model fits from 2001 to 2022; the polynomial curve follows the data more closely">
+        <figcaption>Linear vs polynomial model: the polynomial fit follows the curve better.</figcaption>
+      </figure>
+    </div>
+      <p class="disclaimer">This project uses public data: the National Pollutant Release Inventory (NPRI), published by Environment and Climate Change Canada.</p>
+  </article>
+
+  <!-- SKILLS -->
+  <section aria-labelledby="skills-h">
+    <h2 class="skills-h" id="skills-h">Skills</h2>
+    <div class="skills">
+
+      <article class="skill-card">
+        <h3>Programming languages</h3>
+        <ul class="chips"><li>Python</li><li>SQL</li></ul>
+        <p>Python for cleaning and merging NPRI data, and for analyzing the dealership appointment records.</p>
+      </article>
+
+      <article class="skill-card">
+        <h3>AI and machine learning</h3>
+        <ul class="chips"><li>Generative AI</li><li>Prompt Engineering</li><li>Machine Learning</li><li>Data Visualization</li></ul>
+        <p>Time-series forecasting on NPRI data, and regression models that predict time to a vehicle's next service for an automotive dealership group.</p>
+      </article>
+
+      <article class="skill-card">
+        <h3>Tools and platforms</h3>
+        <ul class="chips"><li>Google Workspace</li><li>Git</li><li>GitHub</li><li>Google Colab</li><li>Microsoft Teams</li></ul>
+        <p>Google Workspace for team collaboration, Microsoft Teams for meetings, as well as Git.</p>
+      </article>
+
+      <article class="skill-card">
+        <h3>Data and analytics</h3>
+        <ul class="chips"><li>Microsoft Excel</li><li>Power BI</li><li>pandas</li><li>NumPy</li></ul>
+        <p>Power BI dashboards and a Streamlit app to share the dealership findings with non-technical stakeholders, and pandas for the analysis behind them.</p>
+      </article>
+
+    </div>
+  </section>
+
+
+</main>
+
+<footer>
+  <p>&copy; 2026 Deogyne Ngesa</p>
+  <p class="ai-note">Generative AI was used to assist with organizing the content and building the layout. The content is mine.</p>
+</footer>
+
+</body>
+</html>
